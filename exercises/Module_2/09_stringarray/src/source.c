@@ -1,11 +1,14 @@
 #include "source.h"
-
+#include <stddef.h>
 /* Print string array, last element is NULL */
 /* Parameters:
  * array: string array to be printed, each string on own line */
 void print_strarray(char *array[])
 {
-	(void)array;
+	while (*array != NULL) {
+		printf("%s\n", *array);
+		array++;
+	}
 }
 
 /* Put strings from string separated by space to a string array */
@@ -15,6 +18,23 @@ void print_strarray(char *array[])
  * arr: ready-made array that the strings will be put into */
 void str_to_strarray(char *string, char **arr)
 {
-	(void)string;
-	(void)arr;
+	int i = 0;
+	int j = 0;
+
+	while (*string != '\0') {
+
+		if (*string == ' ') {
+			arr[i][j] = '\0';
+			i++;
+			j = 0;
+			string++;
+			continue;
+		}
+
+		arr[i][j] = *string;	
+		j++;
+		string++;
+	}
+	arr[i][j] = '\0';
+	arr[i+1] = NULL;
 }

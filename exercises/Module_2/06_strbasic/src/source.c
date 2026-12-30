@@ -1,4 +1,5 @@
 #include "source.h"
+#include <ctype.h>
 
 /* Count Alpha
  * Count number of alphabetic characters in the given string <str>,
@@ -6,8 +7,14 @@
  */
 int count_alpha(const char *str)
 {
-	(void)str;
-	return 0; // replace this
+	int count = 0;
+	while (*str) {
+		if (isalpha(*(str))) {
+			count++;
+		}
+		str++;
+	}
+	return count; 
 }
 
 /* Count Substring
@@ -16,7 +23,12 @@ int count_alpha(const char *str)
  */
 int count_substr(const char *str, const char *sub)
 {
-	(void)str;
-	(void)sub;
-	return 0; // replace this
+	int count = 0;
+	char *ptr = str;
+
+	while (ptr = strstr(ptr, sub)) {
+		count++;
+		ptr++;
+	}
+	return count;
 }

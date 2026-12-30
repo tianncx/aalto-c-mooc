@@ -6,8 +6,9 @@
  */
 void number_swap(int *a, int *b)
 {
-	(void)a;
-	(void)b;
+	int temp = *a;
+	*a = *b;
+	*b = temp;
 }
 
 /* Array Sum
@@ -16,9 +17,11 @@ void number_swap(int *a, int *b)
  */
 int array_sum(int *array, int count)
 {
-	(void)array;
-	(void)count;
-	return 0; // placeholder, replace with actual code
+	int sum = 0;
+	for (int i = 0; i < count; i++) {
+		sum += *(array + i);
+	}
+	return sum; // placeholder, replace with actual code
 }
 
 /* Array Reader */
@@ -28,7 +31,13 @@ int array_sum(int *array, int count)
  * returns: number of values read */
 int array_reader(int *vals, int n)
 {
-	(void)vals;
-	(void)n;
-	return 0; // placeholder, replace with actual code
+	for(int i = 0; i < n; i++) {
+		if (scanf("%d", vals+i)) {
+		}
+		else {
+			return i;
+		}
+	}
+
+	return n;
 }

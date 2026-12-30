@@ -1,11 +1,18 @@
 #include "source.h"
+#include <stddef.h>
 
 /* Print string */
 /* Parameters:
  * s: string to be printed */
 void es_print(const char *s)
 {
-	(void)s;
+	while (1) {
+		if (*s == '#') {
+			break;
+		}
+		printf("%c", *s);
+		s++;
+	}
 }
 
 /* String length */
@@ -14,8 +21,15 @@ void es_print(const char *s)
  * Returns: length of the string */
 unsigned int es_length(const char *s)
 {
-	(void)s;
-	return 0; // replace this
+	int length = 0;
+	while (1) {
+		if (*s == '#') {
+			break;
+		}
+		length++;
+		s++;
+	}
+	return length;
 }
 
 /* String copy */
@@ -26,9 +40,16 @@ unsigned int es_length(const char *s)
  */
 int es_copy(char *dst, const char *src)
 {
-	(void)dst;
-	(void)src;
-	return 0; // replace this
+	int num = 0;
+	while (1) {
+		*(dst+num) = *(src+num);
+
+		if (*(src+num) == '#') {
+			break;
+		}
+		num++;
+	}
+	return num;
 }
 
 /* String tokenizer */
@@ -39,7 +60,13 @@ int es_copy(char *dst, const char *src)
  *          NULL if end of string reached */
 char *es_token(char *s, char c)
 {
-	(void)s;
-	(void)c;
+	char *ptr = s;
+	while (*ptr != '#') {
+		if (*ptr == c) {
+			*ptr = '#';
+			return ++ptr;
+		}
+		ptr++;
+	}
 	return NULL; // replace this
 }
